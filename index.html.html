@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration & Ticket Portal</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        .ticket-clip {
+            clip-path: polygon(0% 0%, 100% 0%, 100% 35%, 95% 40%, 100% 45%, 100% 100%, 0% 100%, 0% 45%, 5% 40%, 0% 35%);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans min-h-screen">
+
+    <!-- NAVBAR -->
+    <nav class="bg-gray-800 border-b border-gray-700 p-4 sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold text-indigo-400">🏫 INMANTEC INSTITUTE OF TECHNOLOGY</h1>
+            <span class="bg-indigo-500/20 text-indigo-400 text-xs px-3 py-1 rounded-full border border-indigo-500/30 font-mono">Student Portal</span>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container mx-auto px-4 py-8 max-w-5xl space-y-10">
+        
+        <!-- EVENT MAIN BANNER -->
+        <div class="bg-gradient-to-r from-indigo-900 to-purple-950 p-6 rounded-2xl border border-indigo-500/30 shadow-xl">
+            <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
+                <div>
+                    <span class="bg-amber-400 text-gray-900 text-xs font-bold px-2 py-1 rounded">UPCOMING LIVE EVENT</span>
+                    <h2 class="text-3xl font-extrabold mt-2 text-white">Annual Tech Fest 2026 🚀</h2>
+                    <p class="text-indigo-200 mt-1">Join the biggest college hackathon and tech exhibition.</p>
+                </div>
+                <div class="text-sm bg-black/30 p-3 rounded-xl border border-white/10 space-y-1">
+                    <p>📅 <strong>Date:</strong> May 28, 2026</p>
+                    <p>📍 <strong>Venue:</strong> Main Auditorium</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- LAYOUT -->
+        <div class="grid md:grid-cols-2 gap-8 items-start">
+            <!-- Left: Form -->
+            <div class="bg-gray-800 p-6 rounded-2xl border border-gray-700 shadow-lg">
+                <h3 class="text-xl font-bold mb-4 text-indigo-400 flex items-center gap-2">
+                    <span>📝</span> Student Registration Form
+                </h3>
+                
+                <form id="regForm" onsubmit="generateTicket(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Full Name</label>
+                        <input type="text" id="studentName" required placeholder="e.g., Rahul Sharma" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-indigo-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Roll Number / Student ID</label>
+                        <input type="text" id="rollNo" required placeholder="e.g., CS2023045" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-indigo-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Select Event Track</label>
+                        <select id="eventTrack" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:border-indigo-500">
+                            <option value="Coding Competition">Coding Competition</option>
+                            <option value="Robotics Exhibition">Robotics Exhibition</option>
+                            <option value="Gaming Tournament">Gaming Tournament</option>
+                            <option value="Paper Presentation">Paper Presentation</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-4 rounded-lg shadow-lg cursor-pointer">
+                        Register & Book Ticket ⚡
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right: Ticket Display -->
+            <div class="flex flex-col items-center justify-center min-h-[350px]">
+                <div id="ticketPlaceholder" class="text-center p-8 bg-gray-800/50 rounded-2xl border-2 border-dashed border-gray-700 w-full">
+                    <div class="text-5xl mb-3">🎫</div>
+                    <p class="text-gray-400">Fill out the form to instantly generate your entry ticket live.</p>
+                </div>
+
+                <div id="liveTicket" class="hidden w-full max-w-sm bg-gradient-to-br from-amber-500 to-orange-600 text-gray-950 rounded-2xl shadow-2xl overflow-hidden border border-amber-400 relative ticket-clip transform transition-all duration-500 scale-95 opacity-0">
+                    <div class="p-5 border-b-2 border-dashed border-orange-700/40 relative">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-xs font-mono tracking-widest uppercase text-orange-950 font-bold">OFFICIAL PASS</p>
+                                <h4 class="text-2xl font-black tracking-tight mt-1">TECH FEST '26</h4>
+                            </div>
+                            <div class="bg-gray-950 text-white text-[10px] px-2 py-1 rounded font-mono font-bold" id="ticketID">#TKT-0000</div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-orange-950">ATTENDEE</p>
+                            <p class="text-lg font-bold leading-tight" id="passName">Rahul Sharma</p>
+                            <p class="text-xs font-mono" id="passRoll">ID: CS2023045</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-orange-950">SELECTED TRACK</p>
+                            <p class="text-sm font-extrabold bg-gray-950 text-amber-400 px-2 py-1 rounded inline-block mt-0.5" id="passTrack">Coding</p>
+                        </div>
+                        <div class="flex justify-between text-xs pt-2 border-t border-orange-400/30">
+                            <div>
+                                <p class="font-bold text-orange-950">VENUE</p>
+                                <p class="font-medium">Main Auditorium</p>
+                            </div>
+                            <div>
+                                <p class="font-bold text-orange-950">GATE OPEN</p>
+                                <p class="font-medium">09:30 AM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-950 p-4 flex items-center justify-between">
+                        <div class="text-white text-xs font-mono opacity-80">Scan at the Gate</div>
+                        <div class="flex gap-0.5 bg-white p-1 rounded">
+                            <div class="w-1 h-6 bg-black"></div><div class="w-2 h-6 bg-black"></div><div class="w-0.5 h-6 bg-black"></div><div class="w-1.5 h-6 bg-black"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="printBtn" onclick="window.print()" class="hidden mt-4 bg-gray-700 hover:bg-gray-600 text-white text-sm font-medium py-2 px-4 rounded-lg border border-gray-600 cursor-pointer">
+                    🖨️ Print Ticket
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function generateTicket(event) {
+            event.preventDefault();
+            const name = document.getElementById('studentName').value;
+            const roll = document.getElementById('rollNo').value;
+            const track = document.getElementById('eventTrack').value;
+
+            document.getElementById('passName').innerText = name;
+            document.getElementById('passRoll').innerText = "ID: " + roll;
+            document.getElementById('passTrack').innerText = track;
+
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('ticketID').innerText = "#TKT-" + randomNum;
+
+            document.getElementById('ticketPlaceholder').classList.add('hidden');
+            const ticket = document.getElementById('liveTicket');
+            ticket.classList.remove('hidden');
+            document.getElementById('printBtn').classList.remove('hidden');
+
+            setTimeout(() => {
+                ticket.classList.remove('scale-95', 'opacity-0');
+                ticket.classList.add('scale-100', 'opacity-100');
+            }, 50);
+
+            // Real backend connection na hone ke karan, local storage me save kar rahe hain taaki admin page dekh sake
+            let registrations = JSON.parse(localStorage.getItem('event_users')) || [];
+            registrations.push({ name, roll, track, ticketID: "#TKT-" + randomNum });
+            localStorage.setItem('event_users', JSON.stringify(registrations));
+
+            document.getElementById('regForm').reset();
+            alert("Registration Successful! Your ticket is generated below.");
+        }
+    </script>
+</body>
+</html>
